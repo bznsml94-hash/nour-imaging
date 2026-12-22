@@ -1081,8 +1081,6 @@ const CLINIC = {
   phoneDisplay: '0657 89 01 89',
   landline: '21333398281',
   landlineDisplay: '033 39 82 81',
-  // Pre-filled message used by EVERY WhatsApp link on the site (both languages).
-  waMessage: 'سلام عليكم لدي استفسار',
   email: 'cimnourbarika@gmail.com', // as printed on the services board at the entrance
   facebook: 'https://www.facebook.com/CIMRNOURBARIKA/',
   maps: {
@@ -1445,9 +1443,9 @@ addEventListener('resize', fitRem);
 
 /* ---------- WhatsApp links ---------- */
 /* every CTA (hero, services, works, FAQ, location, footer, menu, floating button) uses the same
-   number + pre-filled message; `spec` (e.g. "service:0") is kept on the elements for future per-button messages */
+   number, as a clean link without a pre-filled message */
 function waHref() {
-  return `https://wa.me/${CLINIC.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(CLINIC.waMessage)}`;
+  return `https://wa.me/${CLINIC.whatsapp.replace(/\D/g, '')}`;
 }
 /* guarantee every WhatsApp link opens in a new tab safely */
 const waSafe = (el) => { el.target = '_blank'; el.rel = 'noopener noreferrer'; };
