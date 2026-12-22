@@ -606,12 +606,12 @@ html[dir="rtl"] .stat-l { font-size:.95rem; }
   -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
-.mq-track { display:flex; width:max-content; animation:mq-ltr 55s linear infinite; padding:.75rem 0; }
+.mq-track { display:flex; width:max-content; animation:mq-ltr 44s linear infinite; padding:.75rem 0; }
 .mq-group { display:flex; align-items:stretch; gap:1.25rem; padding-right:1.25rem; }
 .mq-item { display:flex; width:18rem; flex:none; }
 @media (min-width:640px) { .mq-item { width:24rem; } }
 @media (min-width:1024px) { .mq-item { width:26rem; } }
-@keyframes mq-ltr { from { transform:translate3d(-50%,0,0); } to { transform:translate3d(0,0,0); } }
+@keyframes mq-ltr { from { transform:translate3d(-33.3333%,0,0); } to { transform:translate3d(0,0,0); } }
 @media (hover:hover) and (min-width:769px) { .marquee:hover .mq-track { animation-play-state:paused; } }
 .t-card { width:100%; display:flex; flex-direction:column; justify-content:space-between; border-radius:var(--radius-card); background:var(--surface); padding:1.75rem; }
 html[dir="rtl"] .t-card { direction:rtl; text-align:right; }
@@ -1084,7 +1084,7 @@ const CLINIC = {
   // Pre-filled message used by EVERY WhatsApp link on the site (both languages).
   waMessage: 'سلام عليكم لدي استفسار',
   email: 'cimnourbarika@gmail.com', // as printed on the services board at the entrance
-  facebook: 'https://web.facebook.com/CIMRNOURBARIKA/reels/?locale=ar_AR',
+  facebook: 'https://www.facebook.com/CIMRNOURBARIKA/',
   maps: {
     embed: 'https://www.google.com/maps?q=8F7799JJ%2B4H4&z=17&output=embed', // full Plus Code of "99JJ+4H4, Barika"
     link: 'https://maps.app.goo.gl/R4Qb5MgfgN1vojSS6',
@@ -1410,7 +1410,6 @@ const REVIEWS = [
   { name: 'Zino Laggoune', src: 'facebook', quote: 'ربي يشفيه ان شاء الله يعطيك الصحة دكتور على دقة التشخيص' },
   { name: 'Bilel Bendeghar', src: 'google', quote: null },
   { name: 'Mohamed Yousef', src: 'facebook', quote: 'ربي يشفيه ويعافيه امين يارب العالمين وشكرا على النصائح دكتور و وجزكم الله كل خير' },
-  { name: 'Moufid Dlih', src: 'facebook', quote: 'لا حول ولا قوة إلا الله ربي يشفي المريض ، بارك الله في جهودك الحكيم' },
 ];
 
 /* =====================================================================
@@ -1714,7 +1713,7 @@ function renderStatic() {
       <dd><span class="stat-v"><bdi dir="ltr" data-i18n="stats.items.${i}.value"></bdi></span><span class="stat-l" aria-hidden="true" data-i18n="stats.items.${i}.label"></span></dd>
     </div>`).join('');
 
-  /* testimonials marquee (two identical groups for a seamless loop) */
+  /* testimonials marquee (three identical groups for a seamless loop on wide screens) */
   const group = (hidden) => `<ul class="mq-group"${hidden ? ' aria-hidden="true"' : ''}>` +
     REVIEWS.map((r) => `
       <li class="mq-item"><figure class="t-card">
@@ -1724,7 +1723,7 @@ function renderStatic() {
         </div>
         <figcaption><span class="t-name"><bdi>${esc(r.name)}</bdi></span><span class="t-role" data-i18n="testimonials.${r.src}"></span></figcaption>
       </figure></li>`).join('') + '</ul>';
-  $('#mqTrack').innerHTML = group(false) + group(true);
+  $('#mqTrack').innerHTML = group(false) + group(true) + group(true);
 
   /* footer lists */
   $('#fServices').innerHTML = MEDIA.services.map((_, i) => `<li><a href="#services" data-i18n="services.items.${i}.title"></a></li>`).join('');
